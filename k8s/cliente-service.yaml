@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cuenta-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cuenta-service
+  template:
+    metadata:
+      labels:
+        app: cuenta-service
+    spec:
+      containers:
+        - name: cuenta-service
+          image: cuenta-service:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cuenta-service
+spec:
+  type: ClusterIP
+  selector:
+    app: cuenta-service
+  ports:
+    - port: 80
+      targetPort: 80
